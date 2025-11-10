@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivy Dashboard — HTML/CSS/JS</title>
+  <style>
+    :root{
+      --bg-1: #fff1f6;
+      --bg-2: #ffe6f2;
+      --card: rgba(255,255,255,0.9);
+      --pink-500: #ff6aa6;
+      --pink-400: #ff88be;
+      --violet: #7c3aed;
+      --muted: #6b7280;
+      --border: rgba(255,122,170,0.12);
+      --shadow: 0 10px 30px rgba(124,58,237,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased; color:#222; padding:28px;
+    }
+
+    .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px}
+    @media(min-width:1024px){.wrap{grid-template-columns:360px 1fr;align-items:start}}
+
+    .card{background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .28s ease, box-shadow .28s ease;opacity:0;transform:translateY(8px)}
+    .card.enter{opacity:1;transform:none}
+
+    .profile{display:flex;gap:14px;align-items:center}
+    .avatar{width:88px;height:88px;border-radius:999px;overflow:hidden;flex:0 0 88px;background:linear-gradient(135deg,var(--pink-400),var(--violet));display:flex;align-items:center;justify-content:center;border:4px solid rgba(255,230,240,0.9)}
+    .name{font-size:20px;color:var(--pink-500);font-weight:600}
+    .meta{color:var(--muted);font-size:13px}
+
+    .mood-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-size:13px}
+
+    .traits{margin-top:14px}
+    .trait{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .trait .label{width:110px;font-size:13px;color:#555}
+    .bar{flex:1;height:10px;background:#fff;border-radius:999px;padding:2px}
+    .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink-400),var(--violet))}
+    .trait .pct{width:44px;text-align:right;font-size:12px;color:var(--muted)}
+
+    .favorites{margin-top:12px;font-size:14px;color:#333}
+    .favorites b{color:#333}
+
+    .main-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .title{font-size:20px;color:var(--pink-500);font-weight:600}
+    .controls{display:flex;gap:8px}
+    .btn{background:var(--pink-500);color:#fff;border:none;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:600;transition:background .2s ease, transform .2s ease}
+    .btn:hover{transform:translateY(-2px);background:var(--pink-400)}
+    .btn.ghost{background:transparent;color:var(--pink-500);border:1px solid rgba(255,100,150,0.16)}
+
+    .kpis{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+    @media(min-width:640px){.kpis{grid-template-columns:repeat(3,1fr)}}
+    .kpi{background:#fff;padding:12px;border-radius:12px;text-align:center;border:1px solid rgba(255,140,180,0.06)}
+    .kpi .num{font-size:18px;font-weight:700;color:var(--pink-500)}
+    .kpi .lbl{font-size:13px;color:var(--muted)}
+
+    .notes-area{margin-top:18px}
+    .note-form{display:flex;gap:8px;align-items:flex-start}
+    .note-form textarea{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,140,180,0.12);resize:none;font-size:14px}
+    .note-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+    .note-item{background:linear-gradient(180deg,#fff8fb,#fff0f6);padding:10px;border-radius:12px;display:flex;justify-content:space-between;align-items:flex-start;border:1px solid rgba(255,120,160,0.06)}
+    .note-text{color:#444;font-size:14px}
+    .note-actions{display:flex;gap:8px}
+    .link{background:transparent;border:none;color:var(--pink-500);cursor:pointer;font-weight:600}
+
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+    .imgbox{background:linear-gradient(180deg,#ffeef7,#fff0f6);height:110px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#c05582}
+
+    footer{margin-top:18px;text-align:center;color:rgba(0,0,0,0.35);font-size:12px}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="card" id="profileCard">
+      <div class="profile">
+        <div class="avatar">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0" stop-color="#ff88be" />
+                <stop offset="1" stop-color="#7c3aed" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="40" r="26" fill="url(#g2)" />
+            <rect x="18" y="68" width="84" height="36" rx="16" fill="#fff4f8" />
+          </svg>
+        </div>
+        <div>
+          <div class="name">Ivy</div>
+          <div class="meta">19 years — Philippines</div>
+          <div style="margin-top:8px"><span class="mood-badge" id="moodBadge">😊 Happy</span></div>
+        </div>
+      </div>
+      <div class="traits">
+        <h4 class="small">Main Traits</h4>
+        <div class="trait"><div class="label">Kind</div><div class="bar"><i style="width:90%"></i></div><div class="pct">90%</div></div>
+        <div class="trait"><div class="label">Smart</div><div class="bar"><i style="width:84%"></i></div><div class="pct">84%</div></div>
+        <div class="trait"><div class="label">Funny</div><div class="bar"><i style="width:76%"></i></div><div class="pct">76%</div></div>
+        <div class="trait"><div class="label">Upset a lot</div><div class="bar"><i style="width:55%"></i></div><div class="pct">55%</div></div>
+      </div>
+      <div class="favorites">
+        <h4 class="small">Favorites</h4>
+        <div>Food: <b>Chicken</b></div>
+        <div>Music: <b>Lo-fi</b></div>
+        <div>Hobby: <b>Dancing</b></div>
+      </div>
+    </aside>
+
+    <main class="card" id="mainCard">
+      <div class="main-head">
+        <div>
+          <div class="title">Personal Dashboard</div>
+          <div class="small">Track small moments and quick notes</div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="addNoteBtn">Add Note</button>
+          <button class="btn ghost" id="switchMood">Switch Mood</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Chat Hours</div><div class="num">3.4h</div></div>
+        <div class="kpi"><div class="lbl">Support Level</div><div class="num">98%</div></div>
+        <div class="kpi"><div class="lbl">Laughs Today</div><div class="num">12</div></div>
+      </div>
+
+      <section class="notes-area">
+        <h4 class="small">Quick Notes</h4>
+        <div class="note-form">
+          <textarea id="noteInput" rows="3" placeholder="Write a cute note..." maxlength="300"></textarea>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn" id="addBtn" disabled>Add</button>
+            <button class="btn ghost" id="clearAll">Clear</button>
+          </div>
+        </div>
+        <div class="note-list" id="noteList" aria-live="polite"></div>
+      </section>
+
+      <section style="margin-top:18px">
+        <h4 class="small">Memories & Gallery</h4>
+        <div class="gallery">
+          <div class="imgbox">Image 1</div>
+          <div class="imgbox">Image 2</div>
+          <div class="imgbox">Image 3</div>
+          <div class="imgbox">Image 4</div>
+        </div>
+      </section>
+
+      <footer>Made with care • Ivy Dashboard ©</footer>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener('load', ()=>{
+      document.getElementById('profileCard').classList.add('enter');
+      setTimeout(()=>document.getElementById('mainCard').classList.add('enter'),120);
+    });
+
+    const NOTE_KEY='ivy_notes_v1';
+    const noteList=document.getElementById('noteList');
+    const noteInput=document.getElementById('noteInput');
+    const addBtn=document.getElementById('addBtn');
+
+    function loadNotes(){const arr=JSON.parse(localStorage.getItem(NOTE_KEY))||[];renderNotes(arr)}
+
+    function renderNotes(arr){
+      noteList.innerHTML='';
+      if(arr.length===0){noteList.innerHTML='<div class="note-item small">No notes yet — add one to start</div>';return}
+      arr.slice().reverse().forEach(n=>{
+        const item=document.createElement('div');item.className='note-item';
+        const txt=document.createElement('div');txt.className='note-text';txt.textContent=n.text;
+        const actions=document.createElement('div');actions.className='note-actions';
+        const del=document.createElement('button');del.className='link';del.textContent='Delete';
+        del.addEventListener('click',()=>removeNote(n.id));
+        actions.appendChild(del);item.appendChild(txt);item.appendChild(actions);noteList.appendChild(item);
+        item.style.opacity=0;item.style.transform='translateY(6px)';
+        requestAnimationFrame(()=>{item.style.transition='all .28s ease';item.style.opacity=1;item.style.transform='none'})
+      })
+    }
+
+    function addNote(){
+      const v=noteInput.value.trim();
+      if(!v)return;
+      const arr=JSON.parse(localStorage.getItem(NOTE_KEY))||[];
+      arr.push({id:Date.now(),text:v});
+      localStorage.setItem(NOTE_KEY,JSON.stringify(arr));
+      noteInput.value='';loadNotes();addBtn.disabled=true;addBtn.style.opacity=0.6;
+    }
+
+    function removeNote(id){
+      const arr=JSON.parse(localStorage.getItem(NOTE_KEY))||[];
+      const next=arr.filter(a=>a.id!==id);
+      localStorage.setItem(NOTE_KEY,JSON.stringify(next));loadNotes();
+    }
+
+    function clearAll(){if(!confirm('Clear all notes?'))return;localStorage.removeItem(NOTE_KEY);loadNotes()}
+
+    addBtn.addEventListener('click',addNote);
+    document.getElementById('addNoteBtn').addEventListener('click',()=>noteInput.focus());
+    document.getElementById('clearAll').addEventListener('click',clearAll);
+    noteInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addNote();}});
+
+    noteInput.addEventListener('input',()=>{
+      addBtn.disabled=noteInput.value.trim()==='';
+      addBtn.style.opacity=addBtn.disabled?0.6:1;
+    });
+
+    const moodBadge=document.getElementById('moodBadge');
+    let moodState='happy';
+    document.getElementById('switchMood').addEventListener('click',()=>{
+      moodState=(moodState==='happy')?'calm':'happy';
+      moodBadge.textContent=moodState==='happy'?'😊 Happy':'😌 Calm';
+      moodBadge.style.background=moodState==='happy'?'linear-gradient(90deg,#fff0f6,#fff8fb)':'linear-gradient(90deg,#fff7f0,#f6f3ff)';
+    });
+
+    loadNotes();
+  </script>
+</body>
+</html>
